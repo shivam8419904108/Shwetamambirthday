@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shweta Mam Birthday Half-Day Holiday Petition</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #0f172a;
+      background: radial-gradient(circle at top left, #ffe4e6, transparent 35%), linear-gradient(135deg, #fff1f2, #fff7ed, #fefce8);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 18px; }
+    .top { text-align: center; margin-bottom: 24px; animation: fadeUp .55s ease both; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.9); border: 1px solid #ffe4e6;
+      border-radius: 999px; padding: 10px 16px; box-shadow: 0 8px 22px rgba(15,23,42,.08);
+      font-weight: 800; font-size: 14px; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(30px, 5vw, 56px); line-height: 1.05; margin: 0; letter-spacing: -1.5px; }
+    .subtitle { max-width: 860px; margin: 14px auto 0; color: #475569; font-size: 18px; line-height: 1.55; }
+    .highlight { color: #e11d48; font-weight: 900; }
+    .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(330px, 1fr); gap: 20px; align-items: start; }
+    .card {
+      background: rgba(255,255,255,.93); border: 1px solid rgba(255,255,255,.98);
+      border-radius: 28px; box-shadow: 0 20px 50px rgba(15,23,42,.12); overflow: hidden;
+    }
+    .card-inner { padding: 28px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .pill { display: flex; align-items: center; gap: 10px; background: white; border: 1px solid #f1f5f9; border-radius: 18px; padding: 12px 14px; box-shadow: 0 8px 20px rgba(15,23,42,.06); }
+    .pill .icon { color: #f43f5e; font-size: 18px; }
+    .pill .label { font-size: 11px; color: #94a3b8; font-weight: 900; text-transform: uppercase; letter-spacing: .8px; }
+    .pill .value { font-size: 14px; color: #1e293b; font-weight: 900; margin-top: 2px; }
+    h2 { margin: 0 0 12px; font-size: 26px; display: flex; gap: 10px; align-items: center; }
+    p { color: #334155; line-height: 1.75; font-size: 16px; margin: 12px 0; }
+    .summary { margin-top: 22px; background: #fff1f2; border: 1px solid #ffe4e6; border-radius: 22px; padding: 20px; }
+    .summary h3 { margin: 0 0 14px; font-size: 20px; }
+    .summary ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .summary li { color: #334155; font-size: 14px; font-weight: 700; }
+    .petition {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #fff7ed, #fff1f2);
+      border: 1px solid #fed7aa;
+      border-radius: 26px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .petition:before {
+      content: "YES";
+      position: absolute;
+      right: -18px;
+      top: -20px;
+      font-size: 94px;
+      font-weight: 1000;
+      color: rgba(225,29,72,.08);
+      transform: rotate(12deg);
+    }
+    .petition h2 { font-size: 24px; margin-bottom: 8px; }
+    .petition-line {
+      background: white;
+      border: 1px dashed #fb7185;
+      border-radius: 18px;
+      padding: 16px;
+      margin: 14px 0;
+      color: #9f1239;
+      font-weight: 900;
+      text-align: center;
+      font-size: 18px;
+    }
+    .form-box {
+      background: rgba(255,255,255,.92);
+      border: 1px solid #ffe4e6;
+      border-radius: 22px;
+      padding: 18px;
+      margin-top: 16px;
+      box-shadow: 0 12px 28px rgba(15,23,42,.07);
+      position: relative;
+      z-index: 1;
+    }
+    .form-title { font-weight: 1000; color: #9f1239; margin-bottom: 12px; font-size: 18px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .7px; color: #64748b; font-weight: 900; margin-bottom: 7px; }
+    input, select, textarea {
+      width: 100%; border: 1px solid #e2e8f0; border-radius: 14px;
+      padding: 13px 14px; font-size: 15px; outline: none; background: #fff;
+      transition: border .18s ease, box-shadow .18s ease;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #fb7185; box-shadow: 0 0 0 4px rgba(251,113,133,.16); }
+    textarea { resize: vertical; min-height: 76px; grid-column: 1 / -1; }
+    .vote-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 15px; }
+    .vote-btn, .action-btn {
+      border: 0;
+      color: white;
+      font-size: 15px;
+      font-weight: 1000;
+      padding: 14px 18px;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 14px 25px rgba(244,63,94,.22);
+      transition: .18s ease;
+    }
+    .vote-btn { background: linear-gradient(135deg, #f43f5e, #fb923c); }
+    .action-btn { background: #0f172a; box-shadow: 0 10px 18px rgba(15,23,42,.18); }
+    .danger-btn { background: #ef4444; }
+    .vote-btn:hover, .action-btn:hover { transform: translateY(-2px) scale(1.01); }
+    .vote-counter {
+      background: #fff;
+      border: 1px solid #ffe4e6;
+      border-radius: 18px;
+      padding: 13px 16px;
+      font-weight: 1000;
+      color: #be123c;
+      box-shadow: 0 8px 18px rgba(15,23,42,.06);
+    }
+    .dashboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .stat { background: #fff; border: 1px solid #ffe4e6; border-radius: 18px; padding: 14px; text-align: center; }
+    .stat .num { font-size: 24px; color: #e11d48; font-weight: 1000; }
+    .stat .txt { font-size: 12px; color: #64748b; font-weight: 900; text-transform: uppercase; margin-top: 3px; }
+    .signature-board { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+    .signature {
+      background: rgba(255,255,255,.86);
+      border: 1px solid #ffe4e6;
+      border-radius: 16px;
+      padding: 13px;
+      font-size: 13px;
+      color: #475569;
+      font-weight: 800;
+      min-height: 92px;
+    }
+    .signature strong { color: #e11d48; font-size: 15px; }
+    .signature .dept { display: inline-block; margin: 6px 0; padding: 5px 8px; border-radius: 999px; background: #fff1f2; color: #be123c; font-size: 12px; }
+    .signature .time { color: #94a3b8; font-size: 11px; margin-top: 8px; display: block; }
+    .empty { color: #64748b; background: rgba(255,255,255,.65); border: 1px dashed #fda4af; border-radius: 16px; padding: 20px; text-align: center; margin-top: 16px; font-weight: 800; }
+    .dept-list { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .dept-chip { padding: 8px 10px; border-radius: 999px; background: #fff; border: 1px solid #ffe4e6; color: #9f1239; font-weight: 900; font-size: 12px; }
+    .decision { text-align: center; position: sticky; top: 16px; }
+    .party-icon {
+      height: 86px; width: 86px; margin: 0 auto 15px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 42px;
+      background: linear-gradient(135deg, #fb7185, #fb923c); box-shadow: 0 18px 35px rgba(244,63,94,.28);
+      animation: wiggle 2.4s ease-in-out infinite;
+    }
+    .decision h2 { justify-content: center; display: block; font-size: 27px; margin-bottom: 8px; }
+    .small { color: #64748b; font-size: 14px; line-height: 1.5; }
+    .buttons { min-height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+    .approve-wrap { transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+    .approve {
+      border: 0; border-radius: 18px; background: #10b981; color: white;
+      padding: 18px 30px; font-size: 17px; font-weight: 1000; cursor: pointer;
+      box-shadow: 0 15px 28px rgba(16,185,129,.28); transition: .2s ease;
+    }
+    .approve:hover { background: #059669; transform: translateY(-2px); }
+    .reject {
+      border: 1px solid #e2e8f0; border-radius: 18px; background: #f1f5f9; color: #64748b;
+      padding: 15px 22px; font-size: 14px; font-weight: 900; cursor: not-allowed; user-select: none;
+      box-shadow: 0 8px 18px rgba(15,23,42,.08); transition: transform .25s cubic-bezier(.34,1.56,.64,1), opacity .25s ease;
+    }
+    .success { display: none; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 20px; padding: 18px; margin-top: 10px; animation: pop .35s ease both; }
+    .success h3 { margin: 4px 0 6px; font-size: 19px; }
+    .success p { margin: 0; color: #047857; font-size: 14px; line-height: 1.45; }
+    .founder-summary {
+      margin-top: 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 16px;
+      text-align: left;
+    }
+    .founder-summary h3 { margin: 0 0 8px; font-size: 17px; }
+    .founder-summary textarea { min-height: 185px; font-size: 13px; line-height: 1.45; }
+    .footer {
+      margin-top: 20px; background: #020617; color: white; border-radius: 26px; padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(15,23,42,.16); display: flex; justify-content: space-between; gap: 18px; align-items: center;
+    }
+    .footer h3 { margin: 0; font-size: 22px; }
+    .footer p { color: #cbd5e1; margin: 6px 0 0; }
+    .status { background: rgba(255,255,255,.12); padding: 12px 16px; border-radius: 16px; white-space: nowrap; font-size: 14px; }
+    #statusText { color: #fde047; font-weight: 1000; }
+    .confetti { position: fixed; top: -20px; width: 9px; height: 14px; border-radius: 3px; z-index: 9999; pointer-events: none; animation: fall linear forwards; }
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #020617;
+      color: white;
+      padding: 14px 18px;
+      border-radius: 16px;
+      box-shadow: 0 16px 35px rgba(15,23,42,.22);
+      display: none;
+      z-index: 9998;
+      font-weight: 900;
+      max-width: 340px;
+    }
+    .note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px);} to { opacity: 1; transform: translateY(0);} }
+    @keyframes wiggle { 0%,100% { transform: rotate(0deg);} 25% { transform: rotate(3deg);} 50% { transform: rotate(-3deg);} 75% { transform: rotate(2deg);} }
+    @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.95);} to { opacity: 1; transform: translateY(0) scale(1);} }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .9; } }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .decision { position: static; }
+      .summary ul, .signature-board, .form-grid, .dashboard { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; align-items: flex-start; }
+      .status { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top">
+      <div class="badge">✨ Special COO Office Request + Employee Petition</div>
+      <h1>Half-Day Holiday Approval Petition</h1>
+      <div class="subtitle">
+        A respectful and happy request to celebrate <span class="highlight">Shweta Mam’s Birthday</span> with the team on <strong>19 June 2026</strong> — with everyone adding their name and department to say: <strong>YES, we want this happy half-day holiday!</strong>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="pills">
+              <div class="pill"><div class="icon">📅</div><div><div class="label">Date</div><div class="value">19 June 2026</div></div></div>
+              <div class="pill"><div class="icon">👥</div><div><div class="label">Request For</div><div class="value">All Employees</div></div></div>
+              <div class="pill"><div class="icon">🎂</div><div><div class="label">Occasion</div><div class="value">COO Birthday</div></div></div>
+            </div>
+
+            <h2>🤝 Request to Founder</h2>
+            <p>Dear Founder Sir/Ma’am,</p>
+            <p>
+              We would like to request your kind approval for a <strong>half-day holiday / leave for all employees on 19 June 2026</strong>, as our respected COO, <span class="highlight">Shweta Mam</span>, will be celebrating her birthday on this special day.
+            </p>
+            <p>
+              Shweta Mam has always been a pillar of support, leadership, guidance, and motivation for the entire team. To make her day memorable and to express our gratitude, we would love to come together for a small celebration filled with warmth, appreciation, cake, smiles, and team bonding.
+            </p>
+            <p>
+              This is not just a leave request — it is a cheerful team petition. Everyone can add their name and department below to support the request: <strong>“Yes, we want this half-day holiday to celebrate Shweta Mam’s birthday together.”</strong>
+            </p>
+            <p>
+              We assure you that all important work, pending tasks, client commitments, and operational priorities will be planned responsibly in advance so that the celebration does not impact business continuity.
+            </p>
+
+            <div class="summary">
+              <h3>Approval Summary</h3>
+              <ul>
+                <li>✅ Half-day holiday for all employees</li>
+                <li>✅ Celebration for Shweta Mam’s birthday</li>
+                <li>✅ Work planning before celebration</li>
+                <li>✅ Team bonding and appreciation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="petition">
+          <h2>📝 Employee Petition Board</h2>
+          <p>
+            Add your name and department below. Your support will be shown instantly on this page and saved in this browser.
+          </p>
+          <div class="petition-line">“YES, we want a half-day holiday for Shweta Mam’s birthday celebration!”</div>
+
+          <div class="form-box">
+            <div class="form-title">Add Your Support</div>
+            <div class="form-grid">
+              <div>
+                <label for="empName">Employee Name</label>
+                <input id="empName" type="text" placeholder="Enter your name" maxlength="60" />
+              </div>
+              <div>
+                <label for="empDept">Department</label>
+                <input id="empDept" type="text" placeholder="e.g. Operations, Sales, Tech" maxlength="60" />
+              </div>
+              <textarea id="empMessage" placeholder="Optional message: YES for the celebration!" maxlength="160"></textarea>
+            </div>
+            <div class="vote-row">
+              <button class="vote-btn" onclick="addSignature()">🙋 Add My YES Vote</button>
+              <button class="action-btn" onclick="downloadCSV()">⬇️ Download CSV</button>
+              <button class="action-btn" onclick="copyFounderSummary()">📋 Copy Founder Summary</button>
+              <button class="action-btn danger-btn" onclick="clearAllSignatures()">🗑️ Clear</button>
+            </div>
+            <div class="note">
+              GitHub Pages can host this page easily. Important: this version saves entries in the current browser using localStorage. For one common live database across everyone, connect it to Google Sheet / Firebase / Supabase later.
+            </div>
+          </div>
+
+          <div class="dashboard">
+            <div class="stat"><div class="num" id="supportCount">0</div><div class="txt">Total YES Votes</div></div>
+            <div class="stat"><div class="num" id="deptCount">0</div><div class="txt">Departments</div></div>
+            <div class="stat"><div class="num" id="todayCount">0</div><div class="txt">Added Today</div></div>
+          </div>
+
+          <div class="dept-list" id="deptList"></div>
+          <div id="emptyState" class="empty">No employee signatures yet. Be the first to add YES vote 🎉</div>
+          <div class="signature-board" id="signatureBoard"></div>
+        </div>
+      </div>
+
+      <aside class="card decision">
+        <div class="card-inner">
+          <div class="party-icon">🎉</div>
+          <h2>Founder Decision Zone</h2>
+          <div class="small">After collecting employee support, send this to Founder. The system is emotionally optimized for approval.</div>
+
+          <div class="buttons">
+            <div class="approve-wrap" id="approveWrap">
+              <button class="approve" onclick="approveRequest()">✅ Approve Half-Day 🎉</button>
+            </div>
+            <button class="reject" id="rejectBtn" onmouseenter="rejectAttempt()" onclick="rejectAttempt()" onfocus="rejectAttempt()">❌ Reject</button>
+          </div>
+
+          <div class="success" id="successBox">
+            <div style="font-size:32px;">✅</div>
+            <h3>Approved Successfully!</h3>
+            <p>Half-day holiday approved for 19 June 2026. Birthday celebration mode: ON.</p>
+          </div>
+
+          <div class="founder-summary">
+            <h3>Founder Summary Preview</h3>
+            <textarea id="summaryBox" readonly></textarea>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <h3>Final Note</h3>
+        <p>This petition is made with full respect, positivity, and team spirit. We promise responsible planning before party planning.</p>
+      </div>
+      <div class="status">Status: <span id="statusText">Awaiting Founder Approval</span></div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">YES vote added! 🎉</div>
+
+  <script>
+    const STORAGE_KEY = 'shweta_mam_birthday_petition_signatures_v1';
+    let rejectAttempts = 0;
+    let signatures = [];
+
+    const rejectLines = [
+      "❌ Reject",
+      "🤔 Are you sure?",
+      "😄 Approval looks better",
+      "🙏 Founder ji, please reconsider",
+      "🙈 This button is getting shy...",
+      "🎂 Only happiness allowed today",
+      "✅ Approval is the only logical option"
+    ];
+
+    function init() {
+      try {
+        signatures = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        signatures = [];
+      }
+      renderSignatures();
+      updateSummary();
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(signatures));
+    }
+
+    function cleanText(value) {
+      return String(value || '').trim().replace(/[<>]/g, '');
+    }
+
+    function addSignature() {
+      const name = cleanText(document.getElementById('empName').value);
+      const department = cleanText(document.getElementById('empDept').value);
+      const message = cleanText(document.getElementById('empMessage').value) || 'YES, holiday please! 🎉';
+
+      if (!name || !department) {
+        showToast('Please enter both name and department 🙏');
+        return;
+      }
+
+      const duplicate = signatures.some(s => s.name.toLowerCase() === name.toLowerCase() && s.department.toLowerCase() === department.toLowerCase());
+      if (duplicate) {
+        showToast('This name + department is already added ✅');
+        return;
+      }
+
+      const entry = {
+        id: Date.now(),
+        name,
+        department,
+        message,
+        createdAt: new Date().toISOString()
+      };
+
+      signatures.unshift(entry);
+      save();
+      renderSignatures();
+      updateSummary();
+      document.getElementById('empName').value = '';
+      document.getElementById('empDept').value = '';
+      document.getElementById('empMessage').value = '';
+      showToast('YES vote added and saved in UI! 🎉');
+      miniConfetti();
+      if (signatures.length % 3 === 0) rejectAttempt();
+    }
+
+    function renderSignatures() {
+      const board = document.getElementById('signatureBoard');
+      const empty = document.getElementById('emptyState');
+      board.innerHTML = '';
+
+      if (!signatures.length) {
+        empty.style.display = 'block';
+      } else {
+        empty.style.display = 'none';
+      }
+
+      signatures.forEach((s, index) => {
+        const div = document.createElement('div');
+        div.className = 'signature';
+        div.innerHTML = `
+          <strong>${escapeHtml(s.name)}</strong><br/>
+          <span class="dept">${escapeHtml(s.department)}</span><br/>
+          ${escapeHtml(s.message)}<br/>
+          <span class="time">#${signatures.length - index} • ${formatDate(s.createdAt)}</span>
+        `;
+        board.appendChild(div);
+      });
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const departments = [...new Set(signatures.map(s => s.department.trim()).filter(Boolean))];
+      const today = new Date().toDateString();
+      const todayItems = signatures.filter(s => new Date(s.createdAt).toDateString() === today);
+
+      document.getElementById('supportCount').textContent = signatures.length;
+      document.getElementById('deptCount').textContent = departments.length;
+      document.getElementById('todayCount').textContent = todayItems.length;
+
+      const deptList = document.getElementById('deptList');
+      deptList.innerHTML = '';
+      departments.forEach(dept => {
+        const count = signatures.filter(s => s.department.toLowerCase() === dept.toLowerCase()).length;
+        const chip = document.createElement('span');
+        chip.className = 'dept-chip';
+        chip.textContent = `${dept}: ${count}`;
+        deptList.appendChild(chip);
+      });
+    }
+
+    function updateSummary() {
+      const departments = [...new Set(signatures.map(s => s.department.trim()).filter(Boolean))];
+      const names = signatures.map(s => `${s.name} (${s.department})`).join(', ') || 'Employee signatures pending';
+      const summary = `Dear Founder Sir/Ma’am,\n\nWe request your kind approval for a half-day holiday/leave for all employees on 19 June 2026 to celebrate our respected COO Shweta Mam’s birthday.\n\nTotal YES Supporters: ${signatures.length}\nDepartments Represented: ${departments.length ? departments.join(', ') : 'Pending'}\n\nEmployee Support List:\n${names}\n\nWe assure all work, client commitments, and operational priorities will be planned responsibly in advance.\n\nRequest: Kindly approve the half-day celebration.\n\nThank you.`;
+      document.getElementById('summaryBox').value = summary;
+    }
+
+    function copyFounderSummary() {
+      updateSummary();
+      const summaryBox = document.getElementById('summaryBox');
+      summaryBox.select();
+      summaryBox.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Founder summary copied! 📋');
+      } catch (e) {
+        showToast('Please manually copy the summary text.');
+      }
+    }
+
+    function downloadCSV() {
+      if (!signatures.length) {
+        showToast('No signatures to download yet.');
+        return;
+      }
+      const header = ['Name', 'Department', 'Message', 'Timestamp'];
+      const rows = signatures.map(s => [s.name, s.department, s.message, s.createdAt]);
+      const csv = [header, ...rows].map(row => row.map(csvEscape).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Shweta_Mam_Birthday_Petition_Signatures.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV downloaded! ⬇️');
+    }
+
+    function clearAllSignatures() {
+      if (!confirm('Clear all signatures from this browser?')) return;
+      signatures = [];
+      save();
+      renderSignatures();
+      updateSummary();
+      showToast('All signatures cleared from this browser.');
+    }
+
+    function csvEscape(value) {
+      const text = String(value || '');
+      return '"' + text.replace(/"/g, '""') + '"';
+    }
+
+    function escapeHtml(text) {
+      return String(text || '').replace(/[&<>'"]/g, function (char) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;' })[char];
+      });
+    }
+
+    function formatDate(iso) {
+      try {
+        return new Date(iso).toLocaleString();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function rejectAttempt() {
+      rejectAttempts += 1;
+      const approvalScale = Math.min(1 + rejectAttempts * 0.18, 2.15);
+      const rejectScale = Math.max(1 - rejectAttempts * 0.12, 0.45);
+      const move = rejectAttempts % 2 === 0 ? rejectAttempts * 9 : -rejectAttempts * 9;
+      const rotate = rejectAttempts % 2 === 0 ? 4 : -4;
+      document.getElementById('approveWrap').style.transform = `scale(${approvalScale})`;
+      const rejectBtn = document.getElementById('rejectBtn');
+      rejectBtn.style.transform = `translateX(${move}px) rotate(${rotate}deg) scale(${rejectScale})`;
+      rejectBtn.style.opacity = rejectAttempts > 5 ? 0.55 : 1;
+      rejectBtn.textContent = rejectLines[Math.min(rejectAttempts, rejectLines.length - 1)];
+    }
+
+    function approveRequest() {
+      document.getElementById('successBox').style.display = 'block';
+      const status = document.getElementById('statusText');
+      status.textContent = 'Approved';
+      status.style.color = '#86efac';
+      launchConfetti();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message || 'Done!';
+      toast.style.display = 'block';
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 1800);
+    }
+
+    function miniConfetti() {
+      for (let i = 0; i < 14; i++) createConfettiPiece(i, 1600);
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 75; i++) createConfettiPiece(i, 4300);
+    }
+
+    function createConfettiPiece(i, removeAfter) {
+      const colors = ['#fb7185', '#facc15', '#a78bfa', '#60a5fa', '#34d399', '#fb923c'];
+      const piece = document.createElement('span');
+      piece.className = 'confetti';
+      piece.style.left = ((i * 29 + Math.floor(Math.random() * 20)) % 100) + '%';
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDuration = (1.3 + (i % 5) * 0.25) + 's';
+      piece.style.animationDelay = ((i % 8) * 0.04) + 's';
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), removeAfter);
+    }
+
+    init();
+  </script>
+</body>
+</html>
